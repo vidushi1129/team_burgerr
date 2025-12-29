@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TruthLens | News Verification</title>
+
+<!-- Google Fonts: Cinzel for title, Inter for other text -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Dark/Light mode toggle -->
+<button id="toggle-mode" onclick="toggleMode()">🌙</button>
+
+<!-- Particle background -->
+<div class="particles"></div>
+
+<div class="container">
+
+<!-- ================= HERO SECTION ================= -->
+<div class="card hero-card" style="margin-bottom:40px;">
+    <h1 class="animated-title">TruthLens</h1>
+    <p class="subtitle">
+        TruthLens is a transparent, rule-based misinformation verification tool  
+        designed to help users evaluate online content credibility before sharing.
+    </p>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<div class="card" style="margin-bottom:40px;">
+    <h2 style="color:var(--gold); margin-bottom:16px;">How It Works</h2>
+    <div class="timeline">
+        <div class="step pass">
+            <div class="step-title">Source Evaluation</div>
+            <div class="step-desc">Checks the credibility of the news publisher</div>
+        </div>
+        <div class="step pass">
+            <div class="step-title">Language Analysis</div>
+            <div class="step-desc">Detects sensational or misleading wording</div>
+        </div>
+        <div class="step pass">
+            <div class="step-title">Rule-Based Scoring</div>
+            <div class="step-desc">Generates a transparent credibility score</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= REAL WORLD IMPACT ================= -->
+<div class="card" style="margin-bottom:40px;">
+    <h2 style="color:var(--gold); margin-bottom:16px;">Real-World Impact</h2>
+    <div class="timeline">
+        <div class="step pass">
+            <div class="step-title">Reduces Panic</div>
+            <div class="step-desc">Prevents viral spread of unverified emergency news</div>
+        </div>
+        <div class="step pass">
+            <div class="step-title">Encourages Critical Thinking</div>
+            <div class="step-desc">Assists users without enforcing censorship</div>
+        </div>
+        <div class="step pass">
+            <div class="step-title">Supports Journalists & Citizens</div>
+            <div class="step-desc">Acts as a decision-support verification layer</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= EXISTING CREDIBILITY CHECKER ================= -->
+<div class="card">
+
+    <h2 style="color:var(--gold); margin-bottom:12px;">
+        Check News Credibility
+    </h2>
+
+    <input id="url" placeholder="Paste news article URL (optional)">
+    <textarea id="content" rows="4" placeholder="Or paste news content here..."></textarea>
+
+    <button onclick="verify()" class="glow-button">Verify with TruthLens</button>
+
+    <div id="output"></div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+/* Dark/Light mode toggle */
+function toggleMode() {
+    document.body.classList.toggle('light-mode');
+    const btn = document.getElementById('toggle-mode');
+    btn.textContent = document.body.classList.contains('light-mode') ? '🌞' : '🌙';
+}
+
+/* Particle parallax effect */
+const particles = document.querySelector('.particles');
+window.addEventListener('scroll', () => {
+    const offset = window.scrollY;
+    particles.style.transform = `translateY(${offset * 0.2}px)`; // parallax speed
+});
+
+/* Interactive particles on cursor */
+document.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    particles.style.backgroundPosition = `${x * 100}px ${y * 100}px`;
+});
+</script>
+</body>
+</html>
